@@ -71,8 +71,11 @@ document.addEventListener(
 const files = Object.fromEntries(Object.entries(dialogue).map(([id, line]) => [id, line.file]));
 const voices = Object.fromEntries(Object.entries(files).map(([id, file]) => [id, new Audio(file)]));
 let speaking = null;
+const shutter = new Audio("assets/effects/shutter.wav");
 function levels() {
-  $("petals").hidden = !pref.petals || $("world").dataset.room === "gym";
+  $("petals").hidden = !pref.petals || ["gym", "music"].includes($("world").dataset.room);
+  shutter.volume = pref.effects / 100;
+  shutter.muted = pref.muted;
   $("sound").innerHTML = icon(pref.muted ? "mute" : "speaker");
   $("sound").title = pref.muted ? "开启声音" : "静音";
   $("sound").setAttribute("aria-label", $("sound").title);
@@ -90,6 +93,10 @@ function levels() {
   }
 }
 function stop() {
+  if (!shutter.paused) {
+    shutter.pause();
+    shutter.currentTime = 0;
+  }
   if (speaking) {
     speaking.onended = null;
     speaking.pause();

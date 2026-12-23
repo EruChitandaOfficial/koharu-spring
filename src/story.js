@@ -121,34 +121,158 @@ const dialogue = {
     ja: "いいよ。でも、今度は私が描くね。",
     file: "assets/voice/pencil.wav",
   },
+
+  rightroom: {
+    zh: "咦，水野同学？今天往右拐就对啦。",
+    ja: "あれ、水野さん？　今日は右で正解だよ。",
+    file: "assets/voice/rightroom.wav",
+  },
+  door: {
+    zh: "啊，门先别关，能帮我扶一下吗？",
+    ja: "あっ、ドア、そのまま、ちょっと押さえててくれる？",
+    file: "assets/voice/door.wav",
+  },
+  lower: {
+    zh: "来，从这儿看。再蹲低一点点。",
+    ja: "ほら、ここから見て。もうちょっとだけ、しゃがんで。",
+    file: "assets/voice/lower.wav",
+  },
+  assignment: {
+    zh: "摄影部今天的题目是「春天」。有个条件。",
+    ja: "今日の写真部のお題は、春。条件が、一つあってね。",
+    file: "assets/voice/assignment.wav",
+  },
+  except: {
+    zh: "不许拍樱花。",
+    ja: "桜は、撮っちゃだめなんだって。",
+    file: "assets/voice/except.wav",
+  },
+  piano: {
+    zh: "钢琴呀。题目都想好了，叫《三角钢琴》。",
+    ja: "ピアノだよ。タイトルだって決めてあるもん。グランドピアノ。",
+    file: "assets/voice/piano.wav",
+  },
+  count: {
+    zh: "别数啦。好歹先听我解释一下嘛。",
+    ja: "数えないでよ。ちょっとぐらい、言い訳させて。",
+    file: "assets/voice/count.wav",
+  },
+  senior: {
+    zh: "……你说，学姐会信吗？",
+    ja: "これ、先輩に通じるかなあ。",
+    file: "assets/voice/senior.wav",
+  },
+  defense: {
+    zh: "我拍的是钢琴。樱花是自己跑进来的。",
+    ja: "私が撮ったのはピアノ。桜は勝手に写り込んだの。",
+    file: "assets/voice/defense.wav",
+  },
+  idea: {
+    zh: "那，换作水野同学，你会拍什么？樱花除外哦。",
+    ja: "じゃあ、水野さんなら何撮る？　桜は、なしね。",
+    file: "assets/voice/idea.wav",
+  },
+  book: {
+    zh: "借我看看。哇，一松手就合上了。",
+    ja: "ちょっと貸して。わっ、手を離すと閉じちゃう。",
+    file: "assets/voice/book.wav",
+  },
+  cue: {
+    zh: "我数到三你就松手哦。一、二……啊，等一下！",
+    ja: "三つ数えたら、手を離してね。いち、に、あっ、待って！",
+    file: "assets/voice/cue.wav",
+  },
+  pages: {
+    zh: "拍到了。两边的书页都还浮在半空呢。",
+    ja: "撮れた。両方のページが、まだ浮いてる。",
+    file: "assets/voice/pages.wav",
+  },
+  shoes: {
+    zh: "我的室内鞋？你看这儿，都蹭黑了。",
+    ja: "私の上履き？　ほら、ここ、真っ黒だよ。",
+    file: "assets/voice/shoes.wav",
+  },
+  grade: {
+    zh: "等一下！我鞋后跟上还写着一年三班呢。",
+    ja: "あっ、待って！　かかとのとこ、まだ一年三組のままだ。",
+    file: "assets/voice/grade.wav",
+  },
+  promoted: {
+    zh: "嗯。这样我的鞋也升上二年级了。",
+    ja: "うん。これで、私の上履きも二年生。",
+    file: "assets/voice/promoted.wav",
+  },
+  favorite: {
+    zh: "这两张，水野同学更喜欢哪张？",
+    ja: "この二枚、水野さんはどっちが好き？",
+    file: "assets/voice/favorite.wav",
+  },
+  knew: {
+    zh: "看吧！……咦，你刚才可没这么说。",
+    ja: "でしょ？　あれ、さっきと話が違わない？",
+    file: "assets/voice/knew.wav",
+  },
+  april: {
+    zh: "嗯。说到四月，确实是这张更像。",
+    ja: "うん。四月っぽいのは、確かにこっちだね。",
+    file: "assets/voice/april.wav",
+  },
+  space: {
+    zh: "那……你们校刊上，有地方放这架钢琴吗？",
+    ja: "じゃあ、校内誌に、このピアノを載せる場所、ないかな？",
+    file: "assets/voice/space.wav",
+  },
+  again: {
+    zh: "不过，钢琴那张……你能再看一眼吗？",
+    ja: "でも、ピアノのほう、もう一回だけ見てくれる？",
+    file: "assets/voice/again.wav",
+  },
+  keys: {
+    zh: "这么小呀？那你可得把琴键画上哦。",
+    ja: "そんなに小さいの？　じゃあ、鍵盤はちゃんと描いてね。",
+    file: "assets/voice/keys.wav",
+  },
 };
 // 对话以玩家「水野澪」的第一人称展开。前三次选择分别影响带路、称呼和午休。
 const options = [
   ["东门吧。我带你去。", "糟了，我没标入口。一起找找？"],
   ["我也想跟你打招呼，就等你回头了。", "换我问一个知道答案的问题，行吗？"],
   ["回去看看窗台上那朵樱花？", "能帮我看看，地图还有哪儿要改吗？"],
+  ["所以，你拍的是什么？", "我数数啊。一朵，两朵……"],
+  ["拍我这本老是合上的新课本。", "拍咱俩的室内鞋，摆在一起。"],
+  ["我喜欢钢琴那张。", "我喜欢后拍的这张。"],
 ];
 
+const recapLabels = [
+  ["带路去东门", "一起找入口"],
+  ["敲两下椅背", "叫她小春"],
+  ["折一朵樱花", "补一段路线"],
+];
 const endings = [
-  ["第二朵樱花", "第二朵怎么也折不平。我把它夹进校刊，刚好压在连廊那一页。"],
-  ["去东门的路", "她画到岔路口，特意往右拐了一小截，又掉了个头。"],
+  ["三角钢琴", "我画完最后一根黑键。她接过铅笔，在琴盖上点了三朵小花。"],
+  ["七毫米的春天", "格子里挤不下整棵树。我留了一枝，伸到格子外头。她说这次不用擦。"],
+];
+const lunchTails = [
+  "第二朵怎么也折不平。我把它夹进速写本，想借着书的分量压一压。",
+  "她画到岔路口，特意往右拐了一小截，又掉了个头。",
 ];
 
 // 只生成已经可以阅读的段落。每次做选择或读档时，都能用已有选项还原同一份记录。
 function makeRoute(picks) {
   const pages = [];
-  let room = "class";
-  function me(text, sprite = "", sound = "") {
-    pages.push({ room, sprite, text, sound });
+  let room = "class",
+    date = "04.08";
+  function me(text, sprite = "", sound = "", photo = "") {
+    pages.push({ date, room, sprite, text, sound, photo });
   }
-  function say(voice, sprite) {
-    pages.push({ room, sprite, text: dialogue[voice].zh, voice });
+  function say(voice, sprite, photo = "") {
+    pages.push({ date, room, sprite, text: dialogue[voice].zh, voice, photo });
   }
   function ask(n) {
     pages.push({ ...pages.at(-1), decision: n });
     return picks.length > n;
   }
-  const [way, hello, plan] = picks;
+  const [way, hello, plan, count, shoes, second] = picks;
   me("新学期换了班。高二三班，靠窗，倒数第二排。前座也是个女生，正低头翻校刊。");
   me("她用指尖在校园导览图上蹭了好几下。那里有一块灰。");
   me("那张图是我画的。等我想起印上去的东西擦不掉，手里已经捏了块橡皮。");
@@ -217,5 +341,85 @@ function makeRoute(picks) {
   );
   if (!plan) me("她挑了一张，指甲沿着折痕轻轻一刮。没几下，手心里就多了朵花。", "smile");
   say(plan ? "pencil" : "first", "smile");
+  // 午休的小插曲从上一版片尾移到正文。此前所有页码保持不变。
+  me(lunchTails[plan], "smile");
+  date = "04.09";
+  room = "hall";
+  me("第二天放学，校刊部托我给导览图添几个小图标。音乐教室那个格子只有七毫米宽。");
+  me(
+    way
+      ? "昨天我猜错的那条路，今天正好用得上。我抱着速写本，往右拐了。"
+      : "这次走到岔路口，我特意往右拐。身旁没人拉我的袖子。",
+  );
+  me(
+    hello
+      ? "音乐教室里有人蹲在琴凳边。那根翘起来的头发我认得。\n“小春？你在这儿啊。”"
+      : "音乐教室里有人蹲在琴凳边。我认出那根翘起来的头发，在门框上敲了两下。",
+    "",
+    hello ? "" : "knock",
+  );
+  room = "music";
+  say("rightroom", "camera");
+  say("door", "camera");
+  me("我抵住门。风一下子穿过教室，窗帘在琴盖上轻轻扫了一下。她等它飘起来，才按下快门。", "", "shutter");
+  say("lower", "camera");
+  me("从她蹲着的高度看，整棵樱花树都倒映在琴盖上。照片底下，只露出一小截琴键。", "", "", "piano");
+  say("assignment", "camera");
+  say("except", "glance");
+  if (!ask(3)) return pages;
+  if (count) {
+    say("count", "glance");
+    me("“好。请朝仓同学为自己辩护。”\n她把照片放大，郑重地指给我看最底下那一排。", "camera");
+    say("defense", "camera");
+    me("“那还真是……来了好大一群不速之客。”\n她噗地笑了一声，又往窗外看了看。", "glance");
+  } else {
+    say("piano", "camera");
+    me("“哦，原来是钢琴。难怪这么多花瓣。”\n她试着用拇指遮住一片花，又挪了挪。", "glance");
+    say("senior", "glance");
+    me("“学姐的手要是比你的大，大概就行。”\n我们比了一下。得再来三只手。", "glance");
+  }
+  say("idea", "camera");
+  if (!ask(4)) return pages;
+  if (shoes) {
+    say("shoes", "glance");
+    me("“就是要这点黑。搁在旁边一比，才看得出我这双是昨天刚拆的。”\n我把两双鞋的后跟对齐。");
+    say("grade", "glance");
+    me("“你去年也在三班？”\n她点点头，借了我的蓝笔。两个褪了色的「1」，转眼就改成了「2」。");
+    me("她趴低了一点。快门响过，笔帽才咔哒一声扣回去。", "", "shutter");
+    say("promoted", "camera", "shoes");
+  } else {
+    say("book", "camera");
+    me("“等到期末，翻到哪页就能停在哪页。想拍这个，得趁现在。”\n我把新发的音乐课本摊在椅子上。");
+    say("cue", "glance");
+    me("啪。书合上了。\n“下次能不能在我松手之前喊停？”");
+    me("第二回她没数到三。我刚一抬手，快门就响了。", "", "shutter");
+    say("pages", "camera", "book");
+  }
+  me("她挨着我坐下，把两张照片来回切了几遍。每次翻到钢琴那张，总会多停一小会儿。", "camera");
+  say("favorite", "camera");
+  if (!ask(5)) return pages;
+  if (second) {
+    say("april", "camera");
+    me(
+      shoes
+        ? "“我喜欢刚改过的那个「2」。你看，墨水还亮着呢。”"
+        : "“我喜欢这张。光看着就能听见啪的那一声。”",
+      "camera",
+    );
+    say("again", "glance");
+    me("她悄悄把屏幕调亮了一格。\n“正好，能借我照着画吗？导览图上还缺一个音乐教室。”", "camera");
+  } else {
+    say("knew", "camera");
+    me("“你问我喜欢哪张。又没问我哪张交得上去。”", "camera");
+    say("space", "glance");
+    me("“照片得问编辑。不过，借我照着画一个，倒有这么大。”\n我拿两根手指比出了一点点距离。", "camera");
+  }
+  me(
+    plan
+      ? "我摊开速写本。她昨天帮我画的那条折返线，正指着音乐教室的小方格。"
+      : "我翻开速写本，昨天午休折的那朵纸樱花掉了出来。摊开一个花瓣，就把格子盖严了。",
+    "camera",
+  );
+  say("keys", "camera");
   return pages;
 }

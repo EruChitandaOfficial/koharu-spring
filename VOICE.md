@@ -11,3 +11,7 @@
 3. 同步更新本说明，再执行 node scripts/build.mjs 和 node scripts/test.mjs。请检查各条分支的语速、音量和回看重播效果。
 
 背景音乐、按钮音效和轻敲声由 src/audio.js 在浏览器本地生成。
+
+## 相机音效
+
+src/assets/effects/shutter.wav 是使用 OpenAI Sound 生成并剪辑的单次快门声，随游戏提供，使用「按键音效」滑块调整音量。该文件与 HTML 中的内嵌副本单列，不另授 MIT 或 CC BY 4.0 许可。若要替换，可以沿用文件名放入自己的 WAV 文件，随后重新打包。

@@ -1,10 +1,30 @@
 "use strict";
 const scenes = {
+  music: { label: "音乐教室", image: "assets/backgrounds/music.webp" },
   class: { label: "高二三班", image: "assets/backgrounds/class.webp" },
   hall: { label: "教学楼连廊", image: "assets/backgrounds/hall.webp" },
   gym: { label: "体育馆", image: "assets/backgrounds/gym.webp" },
 };
+const photos = {
+  piano: {
+    file: "assets/photos/piano.webp",
+    label: "三角钢琴",
+    alt: "琴盖上倒映着整树樱花，底下只露出一排琴键",
+  },
+  book: {
+    file: "assets/photos/book.webp",
+    label: "新课本",
+    alt: "新发的音乐课本正合起来，两侧的书页悬在半空",
+  },
+  shoes: {
+    file: "assets/photos/shoes.webp",
+    label: "室内鞋",
+    alt: "新旧两双室内鞋并排放着，旧鞋的后跟写着 2-3",
+  },
+};
 const sprites = {
+  camera: "assets/characters/camera.webp",
+  glance: "assets/characters/glance.webp",
   wave: $("portrait").getAttribute("src"),
   smile: "assets/characters/smile.webp",
   map: "assets/characters/map.webp",
@@ -12,6 +32,8 @@ const sprites = {
   laugh: "assets/characters/laugh.webp",
 };
 const descriptions = {
+  camera: "小春捧着相机，得意地微笑",
+  glance: "小春抱着相机，有些不好意思地瞥向一旁",
   wave: "朝仓小春从前座回头挥手",
   smile: "小春回过头，笑弯了眼睛",
   map: "小春摊开折好的校园地图",
@@ -19,6 +41,7 @@ const descriptions = {
   laugh: "小春捧着地图笑了起来",
 };
 const pics = Object.values(sprites)
+  .concat(Object.values(photos).map((p) => p.file))
   .concat(Object.values(scenes).map((s) => s.image))
   .map((url) => {
     const img = new Image();
@@ -93,7 +116,7 @@ function drawScene(room, sprite) {
     $("portrait").alt = descriptions[sprite];
     $("portrait").dataset.pose = sprite;
   }
-  $("petals").hidden = !pref.petals || room === "gym";
+  $("petals").hidden = !pref.petals || ["gym", "music"].includes(room);
 }
 function resetFrame(mode) {
   stop();
@@ -111,32 +134,62 @@ function resetFrame(mode) {
   hideUI(false);
 }
 function home() {
+  $("world").classList.remove("hasPhoto");
   resetFrame("home");
   drawScene("class", "wave");
 }
 function ending() {
   resetFrame("end");
-  const [heading, tail] = endings[picks[2]];
+  const [heading, tail] = endings[picks.at(-1)];
   $("end-title").textContent = heading;
   $("ending").textContent = tail;
 }
 function snapshot() {
   return { picks: [...picks], index, time: Date.now() };
 }
+// 最后的选择使用玩家刚刚参与拍摄的照片。读档和改选都会重新生成此处的配对。
+function showPageArt(page) {
+  const compare = page.decision === options.length - 1;
+  $("choices").classList.toggle("compare", compare);
+  const image = photos[page.photo];
+  $("photoPane").hidden = !image;
+  if (image) {
+    $("photo").src = image.file;
+    $("photo").alt = image.alt;
+  }
+  $("world").classList.toggle("hasPhoto", Boolean(image));
+  drawScene(page.room, compare ? "" : page.sprite);
+  $("date").textContent = page.date;
+  if (!isDecision()) return;
+  choiceButtons.forEach((b, j) => {
+    b.querySelector("span").textContent = options[page.decision][j];
+    b.querySelector("img")?.remove();
+    if (compare) {
+      const shot = photos[j ? (picks[4] ? "shoes" : "book") : "piano"];
+      const preview = new Image();
+      preview.src = shot.file;
+      preview.alt = shot.alt;
+      b.prepend(preview);
+      b.querySelector("span").textContent = shot.label;
+    }
+  });
+}
 function render(i, fast = false) {
   index = i;
   resetFrame("play");
   const p = current(),
     ask = isDecision();
-  drawScene(p.room, p.sprite);
+  showPageArt(p);
   $("who").classList.toggle("narrator", !p.voice);
   $("speaker").textContent = p.voice ? "朝仓小春" : "水野澪";
   $("again").hidden = !p.voice;
-  if (ask)
-    choiceButtons.forEach((b, j) => (b.querySelector("span").textContent = options[p.decision][j]));
   showText(fast || ask);
   if (!ask && !fast) {
     if (p.sound === "knock") knock();
+    if (p.sound === "shutter") {
+      shutter.currentTime = 0;
+      shutter.play().catch(() => {});
+    }
     if (p.voice) speak(p.voice);
   }
   if (!write("slot0", snapshot()) && index === 0) toast("当前浏览器仅能临时存档");
@@ -184,7 +237,7 @@ $("hide").onclick = () => {
   setAuto(false);
   hideUI(true);
 };
-$("retry").onclick = () => revisit(2);
+$("retry").onclick = () => revisit(options.length - 1);
 $("restart").onclick = () => revisit(0);
 $("back").onclick = home;
 choiceButtons.forEach(
@@ -219,7 +272,7 @@ function getSave(id) {
   if (
     !data ||
     !Array.isArray(data.picks) ||
-    data.picks.length > 3 ||
+    data.picks.length > options.length ||
     !data.picks.every((n) => n === 0 || n === 1) ||
     !Number.isInteger(data.index)
   )
@@ -233,10 +286,17 @@ function getSave(id) {
     return;
   return {
     ...data,
-    label: scenes[p.room].label + " · " + (p.decision !== undefined ? "选择回答" : p.text),
+    label:
+      p.date + " · " + scenes[p.room].label + " · " + (p.decision !== undefined ? "选择回答" : p.text),
   };
 }
-const names = { settings: "游戏设置", history: "对话回看", save: "保存进度", load: "读取存档" };
+const names = {
+  chapter: "四月九日 · 樱花除外",
+  settings: "游戏设置",
+  history: "对话回看",
+  save: "保存进度",
+  load: "读取存档",
+};
 function closeMenu() {
   $("modal").close();
   if (popup === "history") stop();
@@ -248,6 +308,40 @@ function closeMenu() {
   }
   paused = false;
   popup = "";
+}
+// 无旧存档时也可从第二天起读，先确认前一天的选项，沿用相同的剧情与回看逻辑。
+function buildRecap(box) {
+  const saved = getSave(0)?.picks || [];
+  const firstDay = recapLabels.map((_, i) => saved[i] ?? 0);
+  box.append($("recap").content.cloneNode(true));
+  const labels = ["带路", "招呼", "午休"];
+  recapLabels.forEach((pair, i) => {
+    const row = document.createElement("div");
+    row.className = "recapRow";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", labels[i]);
+    const tag = document.createElement("b");
+    tag.textContent = labels[i];
+    row.append(tag);
+    pair.forEach((label, j) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.setAttribute("aria-pressed", String(firstDay[i] === j));
+      b.onclick = () => {
+        firstDay[i] = j;
+        row
+          .querySelectorAll("button")
+          .forEach((button, k) => button.setAttribute("aria-pressed", String(k === j)));
+      };
+      row.append(b);
+    });
+    box.querySelector(".recapRows").append(row);
+  });
+  $("beginDay").onclick = () => {
+    const start = makeRoute(firstDay).findIndex((p) => p.date === "04.09");
+    closeMenu();
+    resume({ picks: firstDay, index: start });
+  };
 }
 function menu(kind) {
   if (!$("modal").open) {
@@ -264,7 +358,9 @@ function menu(kind) {
   $("heading").textContent = names[kind];
   const box = $("content");
   box.replaceChildren();
-  if (kind === "settings") {
+  if (kind === "chapter") {
+    buildRecap(box);
+  } else if (kind === "settings") {
     const defs = [
       ["voice", "小春语音", 0, 100],
       ["music", "背景音乐", 0, 100],
@@ -327,7 +423,13 @@ function menu(kind) {
       if (playing) home();
     };
   } else if (kind === "history") {
-    for (const [name, txt, key, decision] of logItems()) {
+    for (const [i, [name, txt, key, decision]] of logItems().entries()) {
+      if (!i || pages[i - 1].date !== pages[i].date) {
+        const heading = document.createElement("h3");
+        heading.className = "logChapter";
+        heading.textContent = pages[i].date === "04.08" ? "04.08　纸上的窗" : "04.09　樱花除外";
+        box.append(heading);
+      }
       const item = document.createElement("div");
       item.className = "log";
       item.innerHTML =

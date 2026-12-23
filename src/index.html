@@ -7,7 +7,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='0' y='26' font-size='28'%3E🌸%3C/text%3E%3C/svg%3E"
     />
-    <title>前座的春天 · 春日篇 · 纸上的窗</title>
+    <title>前座的春天 · 春日篇 · 纸上的窗与樱花除外</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -49,14 +49,18 @@
         <div class="subtitle">四月，纸上的窗</div>
         <nav class="mainmenu" aria-label="主菜单">
           <button class="primary" id="start" data-i="play">开始游戏</button
+          ><button data-do="chapter" data-i="skip">从第二天开始</button
           ><button data-do="load" data-i="book">读取存档</button
           ><button data-do="settings" data-i="gear">游戏设置</button>
         </nav>
       </section>
       <div id="scene" class="layer" hidden>
         <div id="day">
-          <svg class="flower"><use href="#blossom" /></svg><span>04.08</span><i></i
+          <svg class="flower"><use href="#blossom" /></svg><span id="date">04.08</span><i></i
           ><b id="place">高二三班</b>
+        </div>
+        <div id="photoPane" hidden>
+          <figure><img id="photo" alt="" /></figure>
         </div>
         <section id="panel">
           <div id="who">
@@ -81,7 +85,7 @@
       </section>
       <section class="layer" id="end" hidden>
         <svg class="flower"><use href="#blossom" /></svg>
-        <div class="chapter">四月八日 · 午休</div>
+        <div class="chapter">四月九日 · 放学后</div>
         <h2 id="end-title"></h2>
         <p id="ending"></p>
         <button class="pill primary" id="retry">重选最后一项</button>
@@ -90,6 +94,11 @@
           ><button class="flat" id="back" data-i="home">返回标题</button>
         </div>
       </section>
+      <template id="recap"
+        ><p class="recapIntro">回想一下昨天，或者重新选一次。</p>
+        <div class="recapRows"></div>
+        <button class="primary pill" id="beginDay">进入第二天</button></template
+      >
       <div id="corner">
         <button id="sound" class="round" aria-label="静音"></button
         ><button id="full" class="round" aria-label="全屏" title="全屏" data-i="full"></button>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='0' y='26' font-size='28'%3E🌸%3C/text%3E%3C/svg%3E"
+    />
+    <title>前座的春天 · 春日篇 · 纸上的窗</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <path id="petal" d="M0 0Q-16-11-8-23L-1-19 4-25Q16-15 0 0" />
+        <symbol id="blossom" viewBox="-26 -26 52 52">
+          <use href="#petal" />
+          <use href="#petal" transform="rotate(72)" />
+          <use href="#petal" transform="rotate(144)" />
+          <use href="#petal" transform="rotate(216)" />
+          <use href="#petal" transform="rotate(288)" />
+          <circle r="4" fill="#fff8ed" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="world" class="home">
+      <div class="layer room"></div>
+      <div class="layer mist"></div>
+      <img
+        id="portrait"
+        src="assets/characters/koharu.webp"
+        alt="小春从前排回过头，笑着挥手"
+        draggable="false"
+      />
+      <div id="petals" class="layer" aria-hidden="true"></div>
+      <section id="title">
+        <h1>
+          前座<small>的</small><strong>春</strong>天<svg class="flower"><use href="#blossom" /></svg>
+          <svg class="swoop" viewBox="0 0 500 37" fill="none">
+            <path d="M14 32 Q130 -6 297 16 T481 1Q449 42 297 19 T14 32" fill="#ea82a1" />
+            <path d="M75 34Q164 3 329 26" stroke="#ee92ac" />
+            <path
+              fill="#d56487"
+              d="M408 12q0 14 10 14-10 0-10 13 0-13-10-13 10 0 10-14M52 6Q52 15 60 15Q52 15 52 24Q52 15 44 15Q52 15 52 6"
+            />
+          </svg>
+        </h1>
+        <div class="subtitle">四月，纸上的窗</div>
+        <nav class="mainmenu" aria-label="主菜单">
+          <button class="primary" id="start" data-i="play">开始游戏</button
+          ><button data-do="load" data-i="book">读取存档</button
+          ><button data-do="settings" data-i="gear">游戏设置</button>
+        </nav>
+      </section>
+      <div id="scene" class="layer" hidden>
+        <div id="day">
+          <svg class="flower"><use href="#blossom" /></svg><span>04.08</span><i></i
+          ><b id="place">高二三班</b>
+        </div>
+        <section id="panel">
+          <div id="who">
+            <span id="speaker"></span
+            ><button id="again" aria-label="重听语音" title="重听语音" data-i="speaker"></button>
+          </div>
+          <p id="text" aria-live="polite"></p>
+          <span id="go" data-i="down"></span>
+          <nav id="toolbar">
+            <button data-do="history" data-i="list">回看</button
+            ><button id="auto" data-i="auto">自动</button><button id="skip" data-i="skip">快进</button
+            ><button data-do="save" data-i="save">存档</button
+            ><button data-do="load" data-i="book">读档</button
+            ><button id="hide" data-i="hide">隐藏</button
+            ><button data-do="settings" data-i="gear">设置</button>
+          </nav>
+        </section>
+      </div>
+      <section class="layer" id="choices" hidden>
+        <button class="pill" data-path="one"><span></span></button
+        ><button class="pill" data-path="two"><span></span></button>
+      </section>
+      <section class="layer" id="end" hidden>
+        <svg class="flower"><use href="#blossom" /></svg>
+        <div class="chapter">四月八日 · 午休</div>
+        <h2 id="end-title"></h2>
+        <p id="ending"></p>
+        <button class="pill primary" id="retry">重选最后一项</button>
+        <div class="links">
+          <button class="flat" id="restart" data-i="play">从第一次选择开始</button
+          ><button class="flat" id="back" data-i="home">返回标题</button>
+        </div>
+      </section>
+      <div id="corner">
+        <button id="sound" class="round" aria-label="静音"></button
+        ><button id="full" class="round" aria-label="全屏" title="全屏" data-i="full"></button>
+      </div>
+      <div id="toast" hidden role="status"></div>
+      <dialog id="modal" aria-labelledby="heading">
+        <header>
+          <svg class="flower"><use href="#blossom" /></svg>
+          <h2 id="heading"></h2>
+          <button id="close" class="round" aria-label="关闭" data-i="close"></button>
+        </header>
+        <div id="content"></div>
+      </dialog>
+    </main>
+    <script src="story.js"></script>
+    <script src="ui.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

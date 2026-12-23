@@ -1,18 +1,60 @@
 # 前座的春天 · 春日篇
 
-开学第一天，前座的朝仓小春回过头，问你知不知道去体育馆的路。走到岔路口，你发现她好像比你还熟悉这所学校。
+**四月，纸上的窗**　｜　校园百合视觉小说 · 开场试读　｜　简体中文界面与字幕 · 日语配音
 
-这是一部简短的校园视觉小说，使用简体中文界面和字幕，配有日语合成女声。每次游玩有三处选择、十四句小春的语音。共八种选择组合，两个结局。
+[下载单文件游戏](https://github.com/EruChitandaOfficial/koharu-spring/releases/download/v1.1.0/koharu-spring-1.1.0.html)　·　[下载完整工程 ZIP](https://github.com/EruChitandaOfficial/koharu-spring/releases/download/v1.1.0/koharu-spring-1.1.0.zip)　·　[版本说明](https://github.com/EruChitandaOfficial/koharu-spring/releases/tag/v1.1.0)
 
-## 试玩
+![春日篇标题画面，朝仓小春从前座回头挥手](docs/title.jpg)
 
-[下载单文件游戏](https://github.com/EruChitandaOfficial/koharu-spring/raw/refs/heads/main/index.html)
+四月八日，京都府立青叶高中。你是水野澪，校刊部里负责画图的女生。高二分班第一天，坐在你前面的朝仓小春正用指尖蹭校刊上的一块灰。
 
-将 `index.html` 保存到电脑，使用 Chrome、Edge 或其他现代浏览器打开。也可以下载仓库 ZIP，解压后双击 `index.html`。游戏内置全部立绘、背景和声音，无需安装依赖或启动服务器。
+那张图是你画的。你刚摸出橡皮，她就回过头来。
 
-- 点击画面或按空格推进，文字出现过程中再按一次可立即显示整句。
-- 点击选项或按数字键 1、2 选择。打开「回看」可以重听台词或从之前的选择重新开始。
-- 按 H 隐藏或恢复界面，按 Esc 打开或关闭设置。
-- 支持自动播放、快进、自动存档和三个手动存档。进度保存在本机浏览器中，浏览器限制本地存储时仅在本次打开期间有效。
+这段试读从早上写到午休。三次选择，八种组合，两段不同的午休小插曲。每条路线有 15 句小春的日语语音，合计 24 条录音。故事还会继续。
 
-角色立绘和场景采用 AI 辅助绘制，小春的日语对白采用合成语音。背景音乐与按键音效由 Web Audio 实时合成。
+## 开始游戏
+
+把上方的 HTML 保存到电脑，或解压工程后双击根目录的 `index.html`。推荐使用新版 Chrome 或 Edge。图片和声音已内嵌，可以断网游玩，无需安装程序或启动服务器。转发游戏时只需发送这一份 HTML。
+
+| 操作 | 用法 |
+| --- | --- |
+| 阅读 | 点击画面或按空格。文字出现时再按一次可显示整句 |
+| 选择 | 点击选项或按数字键 1、2 |
+| 重听和改选 | 点姓名旁的喇叭，或打开「回看」重播、重新选择 |
+| 自动与快进 | 自动会等待语音结束，快进会停在下次选择或本段最后一句 |
+| 界面 | H 隐藏或恢复界面，Esc 打开设置或关闭弹窗 |
+| 进度 | 一个自动存档、三个手动存档，保存在当前浏览器 |
+
+本版使用新的存档位置，旧版进度保留在原浏览器中。浏览器限制本地存储时只能临时存档。不同设备、浏览器或文件位置之间，进度不会自动同步。
+
+## 修改工程
+
+直接用浏览器打开 [src/index.html](src/index.html) 可调试分文件版本。保留目录结构，修改后刷新。请从 `src/` 开始编辑，重新构建时会覆盖根目录的 `index.html`。
+
+| 位置 | 内容 |
+| --- | --- |
+| [src/story.js](src/story.js) | 角色台词、日语朗读稿、语音路径、选项和场景顺序 |
+| [src/game.js](src/game.js) | 画面调度、文本、回看、读档和输入 |
+| [src/ui.js](src/ui.js)、[src/style.css](src/style.css) | 图标、偏好设置、桌面和移动端布局 |
+| [src/audio.js](src/audio.js) | 声音播放、Web Audio 实时演奏的伴奏、按键声与轻敲声 |
+| [src/assets/voice](src/assets/voice) | 按台词 ID 命名的单声道 WAV |
+| [art/backgrounds](art/backgrounds)、[art/characters](art/characters) | 三张背景与五张透明角色立绘的 PNG 原图 |
+| [src/assets/backgrounds](src/assets/backgrounds)、[src/assets/characters](src/assets/characters) | 游戏实际加载的同名 WebP |
+| [scripts](scripts) | 离线打包和分支测试脚本 |
+
+更换美术时请同步替换 PNG 原图和 WebP 运行文件。添加台词时用同一个 ID 关联 `dialogue`、`say()` 与 WAV 文件。小春的语音随台词播放，澪以第一人称叙述。
+
+用 Node.js 20 或更新版本在仓库根目录运行以下命令。两项脚本只依赖 Node.js 内置模块。
+
+```sh
+node scripts/build.mjs
+node scripts/test.mjs
+```
+
+构建命令生成单文件游戏，并将三份授权说明嵌入文件。测试遍历八种选择组合，检查语音、图像、分支连续性及打包结果是否与源码一致。
+
+## 授权与署名
+
+- 程序代码采用 [MIT](LICENSE)。
+- 原创剧本及美术采用 [CC BY 4.0](CONTENT.md)。立绘与场景使用 AI 辅助绘制。
+- 日语为合成配音，适用范围与替换方法见 [配音说明](VOICE.md)。录音不纳入以上两项授权。
